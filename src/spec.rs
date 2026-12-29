@@ -283,6 +283,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn reads_the_rust_version_from_contract_meta() {
+        let wasm = std::fs::read(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/fixtures/vault-v1.wasm"
+        ))
+        .unwrap();
+        let rust = meta(&wasm, "rsver").expect("the fixture records rsver");
+        assert!(rust.starts_with('1'), "{rust}");
+        assert_eq!(from_wasm(&wasm).unwrap().rust_version, Some(rust));
+    }
+
+    #[test]
     fn non_wasm_input_is_named_as_such() {
         let err = from_wasm(b"[package]\nname = \"x\"\n").unwrap_err();
         assert!(err.contains("not a wasm file"), "{err}");
