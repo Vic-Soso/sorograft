@@ -83,6 +83,9 @@ pub fn read_input(path: &Path) -> Result<Vec<u8>, SpecError> {
 
 /// Reads the interface from wasm bytes.
 pub fn from_wasm(wasm: &[u8]) -> Result<Interface, String> {
+    if !wasm.starts_with(b"\0asm") {
+        return Err("it is not a wasm file (no `\\0asm` header)".into());
+    }
     let entries = soroban_spec::read::from_wasm(wasm).map_err(|e| e.to_string())?;
     let mut iface = from_entries(&entries);
     iface.sdk_version = meta(wasm, "rssdkver");
