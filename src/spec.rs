@@ -89,6 +89,7 @@ pub fn from_wasm(wasm: &[u8]) -> Result<Interface, String> {
     let entries = soroban_spec::read::from_wasm(wasm).map_err(|e| e.to_string())?;
     let mut iface = from_entries(&entries);
     iface.sdk_version = meta(wasm, "rssdkver");
+    iface.rust_version = meta(wasm, "rsver");
     Ok(iface)
 }
 
