@@ -282,6 +282,12 @@ mod tests {
     use super::*;
 
     #[test]
+    fn non_wasm_input_is_named_as_such() {
+        let err = from_wasm(b"[package]\nname = \"x\"\n").unwrap_err();
+        assert!(err.contains("not a wasm file"), "{err}");
+    }
+
+    #[test]
     fn recognises_contract_ids() {
         assert!(looks_like_contract_id(
             "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF"
